@@ -29,7 +29,23 @@ body {
 .rot { color: var(--rot); }
 
 /* Kopf */
-.kopf { padding: 3.5rem 0 2.5rem; }
+.kopf { padding: 2rem 0 2.5rem; position: relative; overflow: hidden; }
+.kopf-inhalt { position: relative; z-index: 1; }
+.marke { display: inline-block; margin-bottom: 2.2rem; }
+.marke img { display: block; width: clamp(220px, 30vw, 330px); height: auto; }
+.kopf-deko {
+  position: absolute; right: 0; bottom: 0; width: min(560px, 48%); height: 100%; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+.kopf-deko .flaeche { fill: #2B2725; }
+.kopf-deko .waben { fill: url(#kopfWaben); }
+.kopf-deko pattern polygon { fill: #363231; }
+.kopf-deko .strahl-linie { stroke: var(--rot); stroke-width: 12; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(236, 48, 19, .55)); }
+@media (max-width: 700px) {
+  .kopf-deko { display: none; }
+  .marke { margin-bottom: 1.6rem; }
+}
 .kicker {
   margin: 0 0 .6rem;
   font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
@@ -175,3 +191,5 @@ input:focus, textarea:focus { outline: none; border-color: var(--rot); }
 .rueckfall textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
 .knopf-zweit { background: transparent; border: 2px solid var(--rot); margin-top: .4rem; }
 .knopf-zweit:hover { background: var(--rot); }
+
+.fuss-signet { vertical-align: middle; margin-right: .6rem; border-radius: 5px; }

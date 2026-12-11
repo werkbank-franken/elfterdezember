@@ -7,6 +7,18 @@ Kleine Webseite, auf der Kunden einen unverbindlichen Richtpreis für Laserreini
 - Schrift (Archivo) liegt lokal im Ordner `fonts/` → keine Verbindung zu Google (DSGVO)
 - Design nach Laserwerk-Vorgaben: Tiefschwarz `#201E1D`, Strahl-Rot `#EC3013`
 
+## Logo & Bilder
+
+Im Ordner `logo/` liegen die Corporate-Design-Dateien:
+
+- `lockup-negativ.svg` – Logo für dunkle Hintergründe (Kopf der Seite), Schrift als Pfade
+- `lockup-positiv-pfade.svg` – Logo für helle Hintergründe, Schrift als Pfade
+- `lockup-positiv.svg`, `signet-*.svg` – Originaldateien
+- `og-bild.png` – Vorschaubild, wenn der Link geteilt wird (WhatsApp, Facebook …)
+- `icon-192.png` – Icon in groß
+
+Im Hauptordner: `favicon-32.png` und `apple-touch-icon.png` (Handy-Startbildschirm).
+
 ## Preise ändern
 
 Alle Preise und Texte stehen in **`config.js`**. Nur diese Datei anpassen.
@@ -33,4 +45,4 @@ da dieses öffentlich ist).
 - [ ] Stückpreise für Felge und Kleinteil messen (aktuell geschätzt)
 - [x] Echte E-Mail-Adresse in `config.js` eingetragen
 - [ ] Links zu Impressum und Datenschutz setzen
-- [ ] Logo einbauen
+- [x] Logo einbauen (Corporate Design, Ordner `logo/`)
