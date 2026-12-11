@@ -96,6 +96,15 @@
         <p class="klein">Es öffnet sich dein E-Mail-Programm mit einer fertigen Nachricht. <strong>Tipp:</strong> Hänge dort gleich 2–3 Fotos an.</p>
         <p class="fehler" id="fehler" hidden></p>
       </form>
+      <div class="rueckfall" id="rueckfall" hidden>
+        <p class="rueckfall-titel">Hat sich dein E-Mail-Programm geöffnet?</p>
+        <p><strong>Ja:</strong> Hänge noch 2–3 Fotos an und klicke dort auf „Senden“. Erst dann kommt die Anfrage bei uns an.</p>
+        <p><strong>Nein?</strong> Kein Problem: Kopiere den Text unten und schicke ihn an <a id="rueckfallMail" href="#"></a> – zum Beispiel aus GMX, Web.de oder Gmail im Browser.<span id="rueckfallTel"></span></p>
+        <label class="feld"><span>Betreff</span><input id="rueckfallBetreff" readonly></label>
+        <label class="feld"><span>Nachricht</span><textarea id="rueckfallText" rows="10" readonly></textarea></label>
+        <button type="button" class="knopf knopf-zweit" id="kopieren">Text kopieren</button>
+        <p class="klein" id="kopiert" hidden>✓ Kopiert – jetzt in deine E-Mail einfügen.</p>
+      </div>
     </div>
   </section>
 
