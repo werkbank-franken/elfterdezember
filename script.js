@@ -162,5 +162,40 @@
     const umfang = s.istKlein ? `${s.stueck} × ${s.kleinteil.name}` : `${zahl(s.gesamtM2)} m²`;
     const betreff = `Anfrage Laserreinigung: ${s.leistung.name}, ${umfang}`;
     window.location.href = `mailto:${C.email}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text)}`;
+
+    // Rückfall, falls kein E-Mail-Programm eingerichtet ist (z. B. nur Webmail am PC)
+    $("rueckfallBetreff").value = betreff;
+    $("rueckfallText").value = text;
+    $("rueckfallMail").textContent = C.email;
+    $("rueckfallMail").href = `mailto:${C.email}`;
+    $("rueckfallTel").textContent = C.telefon
+      ? ` Oder ruf uns an: ${C.telefon}${C.telefonZeiten ? ` (${C.telefonZeiten})` : ""}.`
+      : "";
+    $("kopiert").hidden = true;
+    $("rueckfall").hidden = false;
+    setTimeout(() => $("rueckfall").scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+  });
+
+  $("kopieren").addEventListener("click", async () => {
+    const inhalt = `An: ${C.email}\nBetreff: ${$("rueckfallBetreff").value}\n\n${$("rueckfallText").value}`;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(inhalt);
+      ok = true;
+    } catch (_) {
+      // Fallback für ältere Browser
+      const t = document.createElement("textarea");
+      t.value = inhalt;
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+      t.remove();
+    }
+    $("kopiert").textContent = ok
+      ? "✓ Kopiert – jetzt in deine E-Mail einfügen."
+      : "Kopieren hat nicht geklappt – bitte den Text oben markieren und kopieren.";
+    $("kopiert").hidden = false;
   });
 })();
