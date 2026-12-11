@@ -13,8 +13,14 @@ Alle Preise und Texte stehen in **`config.js`**. Nur diese Datei anpassen.
 Preise sind **netto pro m²** als Spanne `[von, bis]`. Faktoren für Material und
 Verschmutzung werden multipliziert. Dazu kommen ggf. Anfahrt, Mindestauftrag und MwSt.
 
-**Formel:** `Fläche × Stückzahl × Preis/m² × Materialfaktor × Verschmutzungsfaktor + Anfahrt`,
-mindestens der Mindestauftrag, dann + MwSt., aufgerundet auf 10 €.
+**Formel Fläche:** `Fläche × Stückzahl × Preis/m² × Materialfaktor × Verschmutzungsfaktor + Anfahrt`
+**Formel Kleinteile:** `Stückpreis × Stückzahl + Anfahrt` (ohne Material-/Verschmutzungsfaktor)
+
+Jeweils mindestens der Mindestauftrag, dann + MwSt., aufgerundet auf 10 €.
+Anfahrt in Zonen (Werkstatt / bis 25 km / bis 50 km), siehe `orte` in `config.js`.
+
+Die Preise stammen aus einer internen Stundensatz-Kalkulation (Excel, **nicht** im Repo,
+da dieses öffentlich ist).
 
 ## Lokal ansehen
 
@@ -22,7 +28,9 @@ mindestens der Mindestauftrag, dann + MwSt., aufgerundet auf 10 €.
 
 ## Offene Punkte
 
-- [ ] Echte Preise in `config.js` eintragen (aktuell Platzhalter!)
-- [ ] Echte E-Mail-Adresse in `config.js` eintragen
+- [x] Preise aus Kalkulation übernommen (Stand 12/2026)
+- [ ] Flächenleistungen weiter messen (Entrostung, glatte Entlackung, Reinigung, Graffiti) und Preise nachschärfen
+- [ ] Stückpreise für Felge und Kleinteil messen (aktuell geschätzt)
+- [x] Echte E-Mail-Adresse in `config.js` eingetragen
 - [ ] Links zu Impressum und Datenschutz setzen
 - [ ] Logo einbauen

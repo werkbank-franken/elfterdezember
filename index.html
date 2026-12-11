@@ -34,10 +34,20 @@
       </fieldset>
 
       <fieldset>
-        <legend><span class="nr">4</span> Wie groß ist die Fläche?</legend>
-        <div class="chips" id="beispiele"></div>
+        <legend><span class="nr">4</span> Wie groß ist das Teil?</legend>
+        <div class="chips" id="arten">
+          <label class="chip"><input type="radio" name="art" value="flaeche" checked><span>Fläche (m²)</span></label>
+          <label class="chip"><input type="radio" name="art" value="kleinteil"><span>Kleinteile (pro Stück)</span></label>
+        </div>
+        <div id="bereichFlaeche">
+          <div class="chips" id="beispiele"></div>
+        </div>
+        <div id="bereichKleinteil" hidden>
+          <div class="kacheln drei" id="kleinteile"></div>
+          <p class="hinweis">Kleinteile berechnen wir pro Stück – Material und Verschmutzung sind im Preisrahmen schon berücksichtigt.</p>
+        </div>
         <div class="zeile">
-          <label class="feld">
+          <label class="feld" id="feldFlaeche">
             <span>Fläche pro Stück</span>
             <span class="einheit"><input id="flaeche" type="number" min="0.01" step="0.1" value="1" inputmode="decimal"> m²</span>
           </label>
@@ -46,7 +56,7 @@
             <span class="einheit"><input id="stueck" type="number" min="1" step="1" value="1" inputmode="numeric"> Stk.</span>
           </label>
         </div>
-        <p class="hinweis">Faustregel: Länge × Breite. Bei Rohren und Profilen den Umfang mitrechnen.</p>
+        <p class="hinweis" id="hinweisFlaeche">Faustregel: Breite × Höhe, einseitig gemessen – auch bei Toren und Gittern mit Verzierungen.</p>
       </fieldset>
 
       <fieldset>
@@ -72,6 +82,7 @@
     <div class="wrap schmal">
       <h2>Genaues Angebot <span class="rot">anfragen</span></h2>
       <p>Wir melden uns mit einem verbindlichen Preis. Deine Angaben aus dem Rechner werden automatisch mitgeschickt.</p>
+      <p id="telefonHinweis" hidden>Lieber anrufen? <a id="telefonLink" class="rot" href="#"></a><span id="telefonZeiten"></span></p>
       <form id="anfrageForm" class="formular">
         <label class="feld"><span>Name *</span><input name="name" required autocomplete="name"></label>
         <div class="zeile">
@@ -80,7 +91,7 @@
         </div>
         <label class="feld"><span>PLZ / Ort</span><input name="ort" autocomplete="postal-code"></label>
         <label class="feld"><span>Was möchtest du reinigen lassen?</span><textarea name="nachricht" rows="4" placeholder="z. B. Gartentor aus Schmiedeeisen, alter grüner Lack, ca. 1,2 × 1,8 m"></textarea></label>
-        <label class="check"><input type="checkbox" name="dsgvo" required> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. *</span></label>
+        <label class="check"><input type="checkbox" name="dsgvo" required> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden (siehe <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>). *</span></label>
         <button class="knopf" type="submit">Anfrage per E-Mail senden</button>
         <p class="klein">Es öffnet sich dein E-Mail-Programm mit einer fertigen Nachricht. <strong>Tipp:</strong> Hänge dort gleich 2–3 Fotos an.</p>
         <p class="fehler" id="fehler" hidden></p>
@@ -92,9 +103,9 @@
     <div class="wrap">
       <span id="firma"></span>
       <span class="trenner">·</span>
-      <a href="#">Impressum</a>
+      <a href="impressum.html">Impressum</a>
       <span class="trenner">·</span>
-      <a href="#">Datenschutz</a>
+      <a href="datenschutz.html">Datenschutz</a>
     </div>
   </footer>
 
