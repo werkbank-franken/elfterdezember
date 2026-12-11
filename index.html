@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preisrechner Laserreinigung – Laserwerk Franken</title>
+  <meta name="description" content="Unverbindlicher Richtpreis für Laserreinigung, Entrostung und Entlackung in Franken – in einer Minute.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kopf">
+    <div class="wrap">
+      <p class="kicker">Laserreinigung in Franken</p>
+      <h1>Was kostet<br><span class="rot">deine Laserreinigung?</span></h1>
+      <p class="lead">Ein paar Angaben – und du siehst sofort einen unverbindlichen Richtpreis.</p>
+    </div>
+  </header>
+
+  <main class="wrap raster">
+    <form id="rechner" class="rechner" novalidate>
+      <fieldset>
+        <legend><span class="nr">1</span> Was soll gemacht werden?</legend>
+        <div class="kacheln" id="leistungen"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="nr">2</span> Welches Material?</legend>
+        <div class="chips" id="materialien"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="nr">3</span> Wie stark ist die Verschmutzung?</legend>
+        <div class="kacheln drei" id="grade"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="nr">4</span> Wie groß ist die Fläche?</legend>
+        <div class="chips" id="beispiele"></div>
+        <div class="zeile">
+          <label class="feld">
+            <span>Fläche pro Stück</span>
+            <span class="einheit"><input id="flaeche" type="number" min="0.01" step="0.1" value="1" inputmode="decimal"> m²</span>
+          </label>
+          <label class="feld">
+            <span>Stückzahl</span>
+            <span class="einheit"><input id="stueck" type="number" min="1" step="1" value="1" inputmode="numeric"> Stk.</span>
+          </label>
+        </div>
+        <p class="hinweis">Faustregel: Länge × Breite. Bei Rohren und Profilen den Umfang mitrechnen.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="nr">5</span> Wo wird gearbeitet?</legend>
+        <div class="kacheln zwei" id="orte"></div>
+      </fieldset>
+    </form>
+
+    <aside class="ergebnis" aria-live="polite">
+      <div class="karte">
+        <p class="kicker">Dein Richtpreis</p>
+        <p class="preis" id="preis">–</p>
+        <p class="netto" id="netto"></p>
+        <div class="strahl"></div>
+        <ul class="aufstellung" id="aufstellung"></ul>
+        <p class="klein">Unverbindliche Schätzung. Der genaue Preis hängt vom Zustand des Teils ab – am besten mit Fotos anfragen.</p>
+        <a href="#anfrage" class="knopf"><span class="lang">Jetzt Angebot anfragen</span><span class="kurz">Anfragen</span></a>
+      </div>
+    </aside>
+  </main>
+
+  <section id="anfrage" class="anfrage">
+    <div class="wrap schmal">
+      <h2>Genaues Angebot <span class="rot">anfragen</span></h2>
+      <p>Wir melden uns mit einem verbindlichen Preis. Deine Angaben aus dem Rechner werden automatisch mitgeschickt.</p>
+      <form id="anfrageForm" class="formular">
+        <label class="feld"><span>Name *</span><input name="name" required autocomplete="name"></label>
+        <div class="zeile">
+          <label class="feld"><span>E-Mail *</span><input name="email" type="email" required autocomplete="email"></label>
+          <label class="feld"><span>Telefon</span><input name="telefon" type="tel" autocomplete="tel"></label>
+        </div>
+        <label class="feld"><span>PLZ / Ort</span><input name="ort" autocomplete="postal-code"></label>
+        <label class="feld"><span>Was möchtest du reinigen lassen?</span><textarea name="nachricht" rows="4" placeholder="z. B. Gartentor aus Schmiedeeisen, alter grüner Lack, ca. 1,2 × 1,8 m"></textarea></label>
+        <label class="check"><input type="checkbox" name="dsgvo" required> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. *</span></label>
+        <button class="knopf" type="submit">Anfrage per E-Mail senden</button>
+        <p class="klein">Es öffnet sich dein E-Mail-Programm mit einer fertigen Nachricht. <strong>Tipp:</strong> Hänge dort gleich 2–3 Fotos an.</p>
+        <p class="fehler" id="fehler" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="fuss">
+    <div class="wrap">
+      <span id="firma"></span>
+      <span class="trenner">·</span>
+      <a href="#">Impressum</a>
+      <span class="trenner">·</span>
+      <a href="#">Datenschutz</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

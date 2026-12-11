@@ -1,0 +1,134 @@
+(function () {
+  "use strict";
+  const C = window.RECHNER_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const eur = (n) => n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  const zahl = (n) => n.toLocaleString("de-DE", { maximumFractionDigits: 2 });
+
+  const orte = [{ id: "werkstatt", ...C.werkstatt }, { id: "vorOrt", ...C.vorOrt }];
+
+  // ---------- Auswahl-Elemente aufbauen ----------
+  function kacheln(container, name, items, beschreibung) {
+    container.innerHTML = items.map((it, i) => `
+      <label class="kachel">
+        <input type="radio" name="${name}" value="${it.id}" ${i === 0 ? "checked" : ""}>
+        <span><strong>${it.name}</strong><small>${beschreibung(it)}</small></span>
+      </label>`).join("");
+  }
+  function chips(container, name, items, startIndex) {
+    container.innerHTML = items.map((it, i) => `
+      <label class="chip">
+        <input type="radio" name="${name}" value="${it.id}" ${i === startIndex ? "checked" : ""}>
+        <span>${it.name}</span>
+      </label>`).join("");
+  }
+
+  kacheln($("leistungen"), "leistung", C.leistungen, (l) => l.info);
+  chips($("materialien"), "material", C.materialien, 0);
+  kacheln($("grade"), "grad", C.grade, (g) => g.info);
+  kacheln($("orte"), "ort", orte, (o) => o.info + (o.aufschlag ? ` · Anfahrt ${eur(o.aufschlag)} netto` : ""));
+  // Standard: mittlere Verschmutzung
+  const mittel = document.querySelector('input[name="grad"][value="mittel"]');
+  if (mittel) mittel.checked = true;
+
+  $("beispiele").innerHTML = C.beispiele.map((b) =>
+    `<button type="button" class="chip-knopf" data-m2="${b.m2}">${b.name} <small>~${zahl(b.m2)} m²</small></button>`
+  ).join("");
+  $("beispiele").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-m2]");
+    if (!btn) return;
+    $("flaeche").value = btn.dataset.m2;
+    document.querySelectorAll(".chip-knopf").forEach((b) => b.classList.toggle("aktiv", b === btn));
+    berechne();
+  });
+  $("flaeche").addEventListener("input", () =>
+    document.querySelectorAll(".chip-knopf").forEach((b) => b.classList.remove("aktiv")));
+
+  $("firma").textContent = "© " + new Date().getFullYear() + " " + C.firma;
+
+  // ---------- Berechnung ----------
+  const wahl = (name, liste) => {
+    const v = document.querySelector(`input[name="${name}"]:checked`)?.value;
+    return liste.find((x) => x.id === v) || liste[0];
+  };
+  const runden = (n) => Math.ceil(n / C.rundenAuf) * C.rundenAuf;
+
+  let stand = null;
+
+  function berechne() {
+    const leistung = wahl("leistung", C.leistungen);
+    const material = wahl("material", C.materialien);
+    const grad = wahl("grad", C.grade);
+    const ort = wahl("ort", orte);
+    const flaeche = Math.max(0, parseFloat(String($("flaeche").value).replace(",", ".")) || 0);
+    const stueck = Math.max(1, parseInt($("stueck").value, 10) || 1);
+    const gesamtM2 = flaeche * stueck;
+
+    const faktor = material.faktor * grad.faktor;
+    const arbeit = leistung.preisProM2.map((p) => p * gesamtM2 * faktor);
+    let netto = arbeit.map((a) => a + ort.aufschlag);
+    const mindest = netto[1] < C.mindestauftrag;
+    netto = netto.map((n) => Math.max(n, C.mindestauftrag));
+    const brutto = netto.map((n) => runden(n * (1 + C.mwstSatz)));
+    const nettoR = netto.map(runden);
+
+    stand = { leistung, material, grad, ort, flaeche, stueck, gesamtM2, brutto, nettoR };
+
+    const p = $("preis");
+    p.textContent = brutto[0] === brutto[1] ? `ca. ${eur(brutto[0])}` : `${eur(brutto[0])} – ${eur(brutto[1])}`;
+    p.classList.remove("puls"); void p.offsetWidth; p.classList.add("puls");
+    $("netto").textContent = `inkl. ${Math.round(C.mwstSatz * 100)} % MwSt. · netto ${eur(nettoR[0])} – ${eur(nettoR[1])}`;
+
+    const zeilen = [
+      ["Leistung", leistung.name],
+      ["Material", material.name],
+      ["Verschmutzung", grad.name],
+      ["Fläche gesamt", `${zahl(gesamtM2)} m²`],
+      ["Ort", ort.id === "vorOrt" ? "Vor Ort" : "Werkstatt"],
+    ];
+    if (mindest) zeilen.push(["Hinweis", `Mindestauftrag ${eur(C.mindestauftrag)} netto`]);
+    $("aufstellung").innerHTML = zeilen.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("");
+  }
+
+  $("rechner").addEventListener("input", berechne);
+  $("rechner").addEventListener("change", berechne);
+  berechne();
+
+  // ---------- Anfrage per E-Mail ----------
+  $("anfrageForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const fehler = $("fehler");
+    if (!f.name.value.trim() || !f.email.checkValidity() || !f.email.value || !f.dsgvo.checked) {
+      fehler.textContent = "Bitte Name, gültige E-Mail und die Einverständnis-Checkbox ausfüllen.";
+      fehler.hidden = false;
+      return;
+    }
+    fehler.hidden = true;
+    const s = stand;
+    const text = [
+      "Hallo " + C.firma + ",",
+      "",
+      "ich interessiere mich für ein Angebot:",
+      "",
+      `Leistung:       ${s.leistung.name}`,
+      `Material:       ${s.material.name}`,
+      `Verschmutzung:  ${s.grad.name}`,
+      `Fläche:         ${zahl(s.flaeche)} m² × ${s.stueck} Stk. = ${zahl(s.gesamtM2)} m²`,
+      `Ort:            ${s.ort.name}`,
+      `Richtpreis:     ${eur(s.brutto[0])} – ${eur(s.brutto[1])} inkl. MwSt.`,
+      "",
+      "Beschreibung:",
+      f.nachricht.value.trim() || "–",
+      "",
+      `Name:     ${f.name.value.trim()}`,
+      `E-Mail:   ${f.email.value.trim()}`,
+      `Telefon:  ${f.telefon.value.trim() || "–"}`,
+      `PLZ/Ort:  ${f.ort.value.trim() || "–"}`,
+      "",
+      "(Fotos im Anhang)",
+    ].join("\n");
+    const betreff = `Anfrage Laserreinigung: ${s.leistung.name}, ${zahl(s.gesamtM2)} m²`;
+    window.location.href = `mailto:${C.email}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text)}`;
+  });
+})();
