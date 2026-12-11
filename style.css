@@ -156,3 +156,11 @@ input:focus, textarea:focus { outline: none; border-color: var(--rot); }
 .trenner { margin: 0 .5rem; }
 
 [hidden] { display: none !important; }
+
+/* Rechtstexte (Impressum, Datenschutz) */
+.rechtstext { padding-bottom: 3rem; color: var(--grau-hell); }
+.rechtstext h2 { font-size: 1.15rem; margin: 2.2rem 0 .6rem; color: var(--weiss); }
+.rechtstext a, .check a { color: var(--rot); }
+.rechtstext li { margin-bottom: .4rem; }
+.zurueck { color: var(--grau); text-decoration: none; }
+.zurueck:hover { color: var(--weiss); }
