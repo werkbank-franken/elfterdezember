@@ -51,6 +51,7 @@
   if (C.telefon) {
     $("telefonLink").textContent = C.telefon;
     $("telefonLink").href = "tel:" + C.telefon.replace(/\s/g, "").replace(/^0/, "+49");
+    if (C.telefonZeiten) $("telefonZeiten").textContent = ` (${C.telefonZeiten})`;
     $("telefonHinweis").hidden = false;
   }
 

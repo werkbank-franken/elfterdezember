@@ -10,6 +10,7 @@ window.RECHNER_CONFIG = {
   firma: "Laserwerk Franken",
   email: "mail@laserwerk-franken.de",
   telefon: "0176 411 26 732",
+  telefonZeiten: "Mo–Fr ab 16 Uhr, Sa ganztägig",
   mwstSatz: 0.19,
 
   // Leistungen: Preis pro m² als Spanne (von–bis)
