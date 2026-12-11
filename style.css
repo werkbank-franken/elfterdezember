@@ -154,3 +154,5 @@ input:focus, textarea:focus { outline: none; border-color: var(--rot); }
 .fuss { padding: 2rem 0; color: var(--grau); font-size: .85rem; }
 .fuss a { color: var(--grau); }
 .trenner { margin: 0 .5rem; }
+
+[hidden] { display: none !important; }
