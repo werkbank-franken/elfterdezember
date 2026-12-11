@@ -48,6 +48,11 @@
     document.querySelectorAll(".chip-knopf").forEach((b) => b.classList.remove("aktiv")));
 
   $("firma").textContent = "© " + new Date().getFullYear() + " " + C.firma;
+  if (C.telefon) {
+    $("telefonLink").textContent = C.telefon;
+    $("telefonLink").href = "tel:" + C.telefon.replace(/\s/g, "").replace(/^0/, "+49");
+    $("telefonHinweis").hidden = false;
+  }
 
   // ---------- Berechnung ----------
   const wahl = (name, liste) => {
